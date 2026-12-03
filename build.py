@@ -115,6 +115,7 @@ html = f'''<!doctype html>
 <meta name="description" content="{e(DESCRIPTION)}">
 <meta name="author" content="Kyoungmo Koo">
 <link rel="canonical" href="{SITE_URL}/">
+<meta name="google-site-verification" content="vBn97Jwq2cESvcrh9tZhCJ--BqxD1yVDAD3eSJPYsOc">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#fbfbf9">
 <meta property="og:type" content="profile">
