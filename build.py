@@ -38,8 +38,25 @@ def pub(venue, year, title, auth, status, links=(), highlight=None):
   <div class="meta"><span>{status}</span>{hl}{ls}</div></div>
 </article>'''
 
-def row(when, what, small="", where=""):
+TILE_SVG = {
+ "um": ("#00274c", '<svg viewBox="-60 -70 414 352" aria-hidden="true"><g transform="matrix(1.25 0 0 -1.25 -123.87 786.33)"><g transform="matrix(2.5 0 0 2.5 -323.12 -814.35)"><path fill="#ffcb05" d="m261.29 558.47v16.998h-26.092l-19.191-26.532-19.157 26.532h-26.092v-16.998h7.027v-30.317h-7.027v-16.998h33.161v16.998h-7.496v21.807l19.495-26.806 19.707 26.785v-21.786h-7.495v-16.998h33.16v16.998h-7.027v30.317h7.027"/></g></g></svg>'),
+ "snu": ("#0f2b6b", '<svg viewBox="-170 -100 600 600" aria-hidden="true"><path fill="#fff" d="m2,2v264a128,128 0 0,0 256,0V2z"/><path fill="#0f2b6b" d="m33,292 71-71 35,35V78H64V39h121v56h40v39h-40v18h40v44h-40V326H152l-47-47-42,42z"/></svg>'),
+}
+
+def tile(kind):
+    """Square mark shown before a row: an image in assets/logos, a named inline mark, or a short monogram."""
+    if kind in TILE_SVG:
+        bg, svg = TILE_SVG[kind]
+        return f'<span class="tile" style="background:{bg}">{svg}</span>'
+    if kind.endswith(".png"):
+        return f'<span class="tile"><img src="assets/logos/{kind}" alt="" loading="lazy" width="144" height="144"></span>'
+    return f'<span class="tile text" aria-hidden="true">{e(kind)}</span>'
+
+def row(when, what, small="", where="", logo=None):
     sm = f"<small>{small}</small>" if small else ""
+    if logo:
+        return (f'<div class="row t"><div class="when">{e(when)}</div><div class="what has-tile">{tile(logo)}'
+                f'<div><b>{what}</b>{sm}</div></div><div class="where">{where}</div></div>')
     return f'<div class="row"><div class="when">{e(when)}</div><div class="what"><b>{what}</b>{sm}</div><div class="where">{where}</div></div>'
 
 def news(when, html):
@@ -116,6 +133,13 @@ ICON = {
  "sun": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
 }
 
+# Small monochrome marks set inline next to institution names; they take the colour of the surrounding text.
+LOGO = {
+ "um": '<svg class="logo" viewBox="0 0 294.33 212.39" aria-hidden="true"><g transform="matrix(1.25 0 0 -1.25 -123.87 786.33)"><g transform="matrix(2.5 0 0 2.5 -323.12 -814.35)"><path fill="currentColor" d="m234.43 576.97-18.42-25.467-18.389 25.467h-28.368v-20.011h7.027v-27.304h-7.027v-20.01h36.173v20.01h-7.495v15.67l17.982-24.726 18.207 24.747v-15.691h-7.495v-20.01h36.173v20.01h-7.027v27.304h7.027v20.011h-28.368z"/></g></g></svg>',
+ "bw": '<svg class="logo wide" viewBox="50 186 412 140" aria-hidden="true"><g transform="translate(0,512) scale(0.1,-0.1)" fill="currentColor"><path d="M547 3213 c-4 -3 -7 -303 -7 -665 l0 -658 483 0 c526 0 576 5 666 56 96 56 152 139 170 255 25 153 -37 295 -161 372 l-27 17 48 45 c103 96 128 263 61 395 -47 92 -162 163 -291 180 -83 11 -932 14 -942 3z m986 -187 c102 -51 127 -209 46 -301 -54 -61 -85 -65 -486 -65 l-353 0 0 195 0 196 378 -3 c345 -3 380 -5 415 -22z m17 -547 c81 -37 120 -105 120 -211 0 -73 -19 -126 -58 -161 -48 -43 -78 -46 -484 -47 l-388 0 0 213 c0 118 3 217 8 221 4 4 178 6 387 4 319 -3 386 -6 415 -19z"/><path d="M2080 2555 l0 -655 98 0 97 0 465 517 465 516 3 -516 2 -517 98 0 98 0 580 642 c318 352 583 647 587 655 7 11 -14 13 -111 13 l-120 0 -462 -512 c-254 -282 -466 -514 -471 -516 -5 -2 -9 207 -9 512 l0 516 -95 0 -95 0 -467 -520 -468 -520 -3 520 -2 520 -95 0 -95 0 0 -655z"/></g></svg>',
+ "snu": '<svg class="logo tall" viewBox="0 0 260 400" aria-hidden="true"><path fill="currentColor" d="m2,2v264a128,128 0 0,0 256,0V2z"/><path fill="var(--bg)" d="m33,292 71-71 35,35V78H64V39h121v56h40v39h-40v18h40v44h-40V326H152l-47-47-42,42z"/></svg>',
+}
+
 html = f'''<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
@@ -169,12 +193,12 @@ html = f'''<!doctype html>
 </section>
 
 <section class="section about" id="about"><h2>About</h2><div>
-  <p>I am a Ph.D. candidate in Biomedical Engineering at the University of Michigan. I conduct research in the
+  <p>I am a Ph.D. candidate in Biomedical Engineering at the <a class="u" href="https://umich.edu" target="_blank" rel="noopener">{LOGO["um"]}University of Michigan</a>. I conduct research in the
   <a class="u" href="https://opticimage.engin.umich.edu/" target="_blank" rel="noopener">Optical Imaging Laboratory</a> (Prof. Xueding Wang) and the
   <a class="u" href="https://medical.robotics.umich.edu/" target="_blank" rel="noopener">Image-Guided Medical Robotics Laboratory</a> (Prof. Mark Draelos).</p>
   <p>My work focuses on developing <b>affordable, automated, and standardized medical imaging devices</b> by integrating robotics technology with advanced digital interfaces.
   I believe robotics-applied medical imaging can be a game-changer in healthcare, helping reduce delays and diagnostic errors while expanding access to underserved populations worldwide.</p>
-  <p>I received my B.S. in Electrical and Computer Engineering from Seoul National University, where I had the privilege of working with Prof. Seungyong Hahn
+  <p>I received my B.S. in Electrical and Computer Engineering from <a class="u" href="https://en.snu.ac.kr" target="_blank" rel="noopener">{LOGO["snu"]}Seoul National University</a>, where I had the privilege of working with Prof. Seungyong Hahn
   in the <a class="u" href="http://asl.snu.ac.kr" target="_blank" rel="noopener">Applied Superconductivity Laboratory</a> on no-insulation high-temperature superconductor magnets.</p>
 </div></section>
 
@@ -187,9 +211,9 @@ html = f'''<!doctype html>
 </div></section>
 
 <section class="section" id="education"><h2>Education</h2><div class="rows">
-  {row("2025 – 2028", "University of Michigan", "Ph.D. candidate in Biomedical Engineering · GPA 4.0/4.0", "Ann Arbor, MI")}
-  {row("2023 – 2025", "University of Michigan", "M.S. in Electrical &amp; Computer Engineering · GPA 4.0/4.0", "Ann Arbor, MI")}
-  {row("2017 – 2023", "Seoul National University", "B.S. in Electrical &amp; Computer Engineering · GPA 3.87/4.3", "Seoul, Korea")}
+  {row("2025 – 2028", "University of Michigan", "Ph.D. candidate in Biomedical Engineering · GPA 4.0/4.0", "Ann Arbor, MI", logo="um")}
+  {row("2023 – 2025", "University of Michigan", "M.S. in Electrical &amp; Computer Engineering · GPA 4.0/4.0", "Ann Arbor, MI", logo="um")}
+  {row("2017 – 2023", "Seoul National University", "B.S. in Electrical &amp; Computer Engineering · GPA 3.87/4.3", "Seoul, Korea", logo="snu")}
 </div></section>
 
 <section class="section" id="research"><h2>Research</h2><div>
@@ -225,19 +249,16 @@ html = f'''<!doctype html>
 
 <section class="section" id="experience"><h2>Experience</h2><div>
   <h3>Work</h3><div class="rows">
-  {row("2024", "BorgWarner Inc.", "Embedded System Intern, e-Hardware Architecture Team", "Kokomo, IN")}
-  {row("2021", "Nrise Inc.", "Data Analyst Intern, Project Manager", "Seoul, Korea")}
-  {row("2020 – 2021", "Diveroid Inc.", "Data Analyst Intern", "Seoul, Korea")}
-  </div>
-  <h3>Leadership</h3><div class="rows">
-  {row("2023 – 2025", "Korean Student Association – Graduate (KSAG)", "President (2024–2025), Board Member (2023–2024)", "Ann Arbor, MI")}
-  {row("2018 – 2020", "Republic of Korea Army, Missile Strategic Command", "Sergeant, Satellite Operation Specialist, Communications Squad Leader", "Yangpyeong, Korea")}
+  {row("2024", "BorgWarner Inc.", "Embedded System Intern, e-Hardware Architecture Team", "Kokomo, IN", logo="borgwarner.png")}
+  {row("2021", "Nrise Inc.", "Data Analyst Intern, Project Manager", "Seoul, Korea", logo="nrise.png")}
+  {row("2020 – 2021", "Diveroid Inc.", "Data Analyst Intern", "Seoul, Korea", logo="diveroid.png")}
   </div>
   <h3>Activities</h3><div class="rows">
-  {row("2026 – 2028", "Wolverine Venture Fund (WVF)", "Investment Associate", "Ann Arbor, MI")}
-  {row("2023", "Michigan Autonomous Aerial Vehicles (MAAV)", "Embedded System Team", "Ann Arbor, MI")}
-  {row("2020", "SNU Student Venture (SNUSV)", "PropTech Industry Group Head", "Seoul, Korea")}
-  {row("2018", "SNU Silicon Valley Entrepreneurship Fellowship", "Fellow", "Stanford, CA")}
+  {row("2026 – 2028", "Wolverine Venture Fund (WVF)", "Investment Associate", "Ann Arbor, MI", logo="wvf.png")}
+  {row("2023", "Michigan Autonomous Aerial Vehicles (MAAV)", "Embedded System Team", "Ann Arbor, MI", logo="maav.png")}
+  {row("2020 – 2021", "Growth Hackers", "PR Team Head", "Seoul, Korea", logo="growthhackers.png")}
+  {row("2020", "SNU Student Venture (SNUSV)", "Member", "Seoul, Korea", logo="snusv.png")}
+  {row("2018", "SNU Silicon Valley Entrepreneurship Fellowship", "Member", "Stanford, CA", logo="snu")}
   </div>
 </div></section>
 

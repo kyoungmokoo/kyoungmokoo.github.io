@@ -41,6 +41,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .shell { width: min(var(--shell), calc(100% - 48px)); margin-inline: auto; }
 .u { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .u:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.logo { display: inline-block; height: 0.92em; width: auto; margin: 0 0.32em 0 0.06em; vertical-align: -0.09em; }
+.logo.tall { height: 1.42em; vertical-align: -0.33em; margin-right: 0.3em; }
+.logo.wide { height: 0.74em; vertical-align: -0.02em; margin-right: 0.38em; }
 .mono { font-family: var(--mono); font-size: 0.82em; letter-spacing: -0.01em; }
 
 /* header */
@@ -141,6 +144,15 @@ a.tag:hover { background: var(--accent); color: var(--bg); }
 /* rows: education, experience, awards, talks */
 .rows { display: grid; gap: 14px; }
 .row { display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; }
+.row.t { align-items: start; }
+.row.t .when, .row.t .where { padding-top: 4px; }
+.what.has-tile { display: flex; gap: 13px; align-items: flex-start; }
+.tile {
+  flex: none; width: 44px; height: 44px; margin-top: 2px; border-radius: 10px; overflow: hidden;
+  display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border);
+}
+.tile img, .tile svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile.text { font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
 .row .when { font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
 .row .what b { font-weight: 600; }
 .row .what small { display: block; font-size: 14px; color: var(--muted); }
