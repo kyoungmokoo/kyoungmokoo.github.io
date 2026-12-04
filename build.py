@@ -1,5 +1,12 @@
 """Generates index.html from the content below. Edit the lists, then run:  python3 build.py"""
-import json, os
+import hashlib, json, os
+
+def asset(path):
+    """Path plus a short content hash, so browsers fetch a file again whenever it changes."""
+    try:
+        return path + "?v=" + hashlib.md5(open(path, "rb").read()).hexdigest()[:8]
+    except OSError:
+        return path
 from html import escape as e
 
 # Public address of the site. Change this one line if the site moves (for example to a custom domain).
@@ -16,7 +23,7 @@ PERSON = {
     "knowsAbout": ["Medical robotics", "Ultrasound imaging", "Photoacoustic imaging", "Optical coherence tomography"],
     "sameAs": ["https://scholar.google.com/citations?user=NfwoLlMAAAAJ", "https://linkedin.com/in/kyoungmo-koo", "https://github.com/Kyoungmo-Koo"],
 }
-PORTRAIT = ('<figure class="portrait"><img src="assets/profile.png" alt="Portrait of Kyoungmo Koo" width="401" height="517"></figure>'
+PORTRAIT = ('<figure class="portrait"><img src="' + asset("assets/profile.png") + '" alt="Portrait of Kyoungmo Koo" width="401" height="517"></figure>'
             if os.path.exists("assets/profile.png") else "")
 
 ME = "Kyoungmo Koo"
@@ -49,7 +56,7 @@ def tile(kind):
         bg, svg = TILE_SVG[kind]
         return f'<span class="tile" style="background:{bg}">{svg}</span>'
     if kind.endswith(".png"):
-        return f'<span class="tile"><img src="assets/logos/{kind}" alt="" loading="lazy" width="144" height="144"></span>'
+        return f'<span class="tile"><img src="{asset("assets/logos/" + kind)}" alt="" loading="lazy" width="144" height="144"></span>'
     return f'<span class="tile text" aria-hidden="true">{e(kind)}</span>'
 
 def row(when, what, small="", where="", logo=None):
@@ -65,7 +72,7 @@ def news(when, html):
 def card(img, alt, title, text, tags):
     ts = "".join(f'<a class="tag" href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in tags)
     return f'''<article class="card reveal">
-    <figure class="card-img"><img src="assets/research/{img}" alt="{e(alt)}" loading="lazy" width="1120" height="630"></figure>
+    <figure class="card-img"><img src="{asset("assets/research/" + img)}" alt="{e(alt)}" loading="lazy" width="1120" height="630"></figure>
     <div class="card-body"><h4>{title}</h4><p>{text}</p><div class="tags">{ts}</div></div></article>'''
 
 SPIE27 = "Accepted for oral presentation at <i>SPIE Photons Plus Ultrasound: Imaging and Sensing 2027</i>"
@@ -163,7 +170,7 @@ html = f'''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{asset("style.css")}">
 </head>
 <body>
 <header class="site-header"><div class="shell">
@@ -171,7 +178,7 @@ html = f'''<!doctype html>
   <nav class="nav" aria-label="Sections">
     <a href="#about">About</a><a href="#news">News</a><a href="#education">Education</a><a href="#research">Research</a><a href="#publications">Publications</a>
     <a href="#experience">Experience</a><a href="#awards">Awards</a>
-    <a class="keep" href="assets/Kyoungmo_Koo_CV.pdf" target="_blank" rel="noopener">CV</a>
+    <a class="keep" href="{asset("assets/Kyoungmo_Koo_CV.pdf")}" target="_blank" rel="noopener">CV</a>
     <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">{ICON["sun"]}</button>
   </nav>
 </div></header>
@@ -182,7 +189,7 @@ html = f'''<!doctype html>
     <h1>Kyoungmo <b>Koo</b></h1>
     <p class="topics">Medical robotics · Ultrasound and photoacoustic imaging · Optical coherence tomography</p>
     <div class="hero-links">
-      <a class="btn primary" href="assets/Kyoungmo_Koo_CV.pdf" target="_blank" rel="noopener">{ICON["doc"]}CV</a>
+      <a class="btn primary" href="{asset("assets/Kyoungmo_Koo_CV.pdf")}" target="_blank" rel="noopener">{ICON["doc"]}CV</a>
       <a class="btn" href="mailto:kmkoo@umich.edu">{ICON["mail"]}kmkoo@umich.edu</a>
       <a class="btn" href="https://scholar.google.com/citations?user=NfwoLlMAAAAJ" target="_blank" rel="noopener">{ICON["cap"]}Google Scholar</a>
       <a class="btn" href="https://linkedin.com/in/kyoungmo-koo" target="_blank" rel="noopener">{ICON["in"]}LinkedIn</a>
@@ -288,7 +295,7 @@ html = f'''<!doctype html>
 
 <footer class="site-footer"><span>© 2026 Kyoungmo Koo</span><span>Last updated December 2026</span></footer>
 </main>
-<script src="script.js"></script>
+<script src="{asset("script.js")}"></script>
 </body>
 </html>
 '''
