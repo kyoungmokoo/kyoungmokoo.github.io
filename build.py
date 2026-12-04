@@ -49,7 +49,7 @@ STD = "Guangshen Ma, Mark Draelos, Xueding Wang"
 
 journals = [
  pub("IEEE T-MRB", "2026", "A Deep Learning Based Robotic Ultrasound System for Automated Probe Alignment and Precise Finger Joint Localization with Underwater Refraction Compensation",
-     "Kyoungmo Koo*, Guangshen Ma*, Xueding Wang, Mark Draelos", "<i>IEEE Transactions on Medical Robotics and Bionics</i>, Nov 2026", [("Paper", "https://ieeexplore.ieee.org/document/11797916")]),
+     "Kyoungmo Koo*, Guangshen Ma*, Siddarth Ragupathi, Lise Wei, Borislav Hristov, Wei Zhang, Andrea Smith, Man Zhang, Xueding Wang, Mark Draelos", "<i>IEEE Transactions on Medical Robotics and Bionics</i>, Nov 2026", [("Paper", "https://ieeexplore.ieee.org/document/11797916")]),
  pub("Photoacoustics", "2026", "An Intelligent Point-of-Care Photoacoustic and Ultrasound Dual-Modality Imaging System for Rheumatoid Arthritis in Fingers: Technical Development and Initial Clinical Test",
      "Xiaorui Peng*, Kyoungmo Koo*, Jianwei Qiu, Grigorios Karageorgos, Aaron Dentinger, Zhanpeng Xu, Siddarth Ragupathi, Zhaoyuan Yang, Soumya Ghose, Janggun Jo, Nada Abdulaziz, Guan Xu, Wei Zhao, David Chamberland, Mark Draelos, Girish Gandikota, David Mills, Xueding Wang",
      "<i>Photoacoustics</i>, Jun 2026", [("Paper", "https://www.sciencedirect.com/science/article/pii/S2213597926000558")]),
