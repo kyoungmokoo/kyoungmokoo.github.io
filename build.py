@@ -16,8 +16,8 @@ PERSON = {
     "knowsAbout": ["Medical robotics", "Ultrasound imaging", "Photoacoustic imaging", "Optical coherence tomography"],
     "sameAs": ["https://scholar.google.com/citations?user=NfwoLlMAAAAJ", "https://linkedin.com/in/kyoungmo-koo", "https://github.com/Kyoungmo-Koo"],
 }
-PORTRAIT = ('<figure class="portrait"><img src="assets/profile.jpg" alt="Portrait of Kyoungmo Koo" width="200" height="250"></figure>'
-            if os.path.exists("assets/profile.jpg") else "")
+PORTRAIT = ('<figure class="portrait"><img src="assets/profile.png" alt="Portrait of Kyoungmo Koo" width="401" height="517"></figure>'
+            if os.path.exists("assets/profile.png") else "")
 
 ME = "Kyoungmo Koo"
 def authors(s):
@@ -41,6 +41,15 @@ def pub(venue, year, title, auth, status, links=(), highlight=None):
 def row(when, what, small="", where=""):
     sm = f"<small>{small}</small>" if small else ""
     return f'<div class="row"><div class="when">{e(when)}</div><div class="what"><b>{what}</b>{sm}</div><div class="where">{where}</div></div>'
+
+def news(when, html):
+    return f'<div class="row"><div class="when">{e(when)}</div><div class="what">{html}</div></div>'
+
+def card(img, alt, title, text, tags):
+    ts = "".join(f'<a class="tag" href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a>' for t, u in tags)
+    return f'''<article class="card reveal">
+    <figure class="card-img"><img src="assets/research/{img}" alt="{e(alt)}" loading="lazy" width="1120" height="630"></figure>
+    <div class="card-body"><h4>{title}</h4><p>{text}</p><div class="tags">{ts}</div></div></article>'''
 
 SPIE27 = "Accepted for oral presentation at <i>SPIE Photons Plus Ultrasound: Imaging and Sensing 2027</i>"
 SPIE26 = "Oral presentation at <i>SPIE Photons Plus Ultrasound: Imaging and Sensing 2026</i>"
@@ -103,6 +112,7 @@ ICON = {
  "cap": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>',
  "in": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
  "doc": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+ "git": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.8-.3 5.800-1.400 5.800-6.200a4.800 4.800 0 0 0-1.300-3.300 4.500 4.500 0 0 0-.100-3.300s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.100 5.400 2.400 5.400 2.400a4.500 4.500 0 0 0-.100 3.300A4.800 4.800 0 0 0 4 9c0 4.800 3 5.900 5.800 6.200A3 3 0 0 0 9 17.500V21"/></svg>',
  "sun": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
 }
 
@@ -135,7 +145,7 @@ html = f'''<!doctype html>
 <header class="site-header"><div class="shell">
   <a class="brand" href="#top">Kyoungmo Koo</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#about">About</a><a href="#education">Education</a><a href="#research">Research</a><a href="#publications">Publications</a>
+    <a href="#about">About</a><a href="#news">News</a><a href="#education">Education</a><a href="#research">Research</a><a href="#publications">Publications</a>
     <a href="#experience">Experience</a><a href="#awards">Awards</a>
     <a class="keep" href="assets/Kyoungmo_Koo_CV.pdf" target="_blank" rel="noopener">CV</a>
     <button class="theme-toggle" type="button" aria-label="Switch between light and dark theme">{ICON["sun"]}</button>
@@ -152,6 +162,7 @@ html = f'''<!doctype html>
       <a class="btn" href="mailto:kmkoo@umich.edu">{ICON["mail"]}kmkoo@umich.edu</a>
       <a class="btn" href="https://scholar.google.com/citations?user=NfwoLlMAAAAJ" target="_blank" rel="noopener">{ICON["cap"]}Google Scholar</a>
       <a class="btn" href="https://linkedin.com/in/kyoungmo-koo" target="_blank" rel="noopener">{ICON["in"]}LinkedIn</a>
+      <a class="btn" href="https://github.com/Kyoungmo-Koo" target="_blank" rel="noopener">{ICON["git"]}GitHub</a>
     </div>
   </div>
   {PORTRAIT}
@@ -167,25 +178,36 @@ html = f'''<!doctype html>
   in the <a class="u" href="http://asl.snu.ac.kr" target="_blank" rel="noopener">Applied Superconductivity Laboratory</a> on no-insulation high-temperature superconductor magnets.</p>
 </div></section>
 
+<section class="section" id="news"><h2>News</h2><div class="rows news">
+  {news("Dec 2026", 'Invited presentation at the Department of Radiation Oncology, University of Michigan.')}
+  {news("Nov 2026", 'Robotic ultrasound paper on automated finger joint localization published in <a class="u" href="https://ieeexplore.ieee.org/document/11797916" target="_blank" rel="noopener"><i>IEEE T-MRB</i></a>.')}
+  {news("Sep 2026", 'Preprint on tracker-free robotic ultrasound calibration is on <a class="u" href="https://arxiv.org/abs/2609.22483" target="_blank" rel="noopener">arXiv</a> and submitted to ICRA 2027.')}
+  {news("Jun 2026", 'Point-of-care photoacoustic and ultrasound paper on rheumatoid arthritis published in <a class="u" href="https://www.sciencedirect.com/science/article/pii/S2213597926000558" target="_blank" rel="noopener"><i>Photoacoustics</i></a>.')}
+  {news("May 2026", 'Invited lecture for the Hongik University Biohealth Frontier Program.')}
+</div></section>
+
 <section class="section" id="education"><h2>Education</h2><div class="rows">
   {row("2025 – 2028", "University of Michigan", "Ph.D. candidate in Biomedical Engineering · GPA 4.0/4.0", "Ann Arbor, MI")}
   {row("2023 – 2025", "University of Michigan", "M.S. in Electrical &amp; Computer Engineering · GPA 4.0/4.0", "Ann Arbor, MI")}
   {row("2017 – 2023", "Seoul National University", "B.S. in Electrical &amp; Computer Engineering · GPA 3.87/4.3", "Seoul, Korea")}
 </div></section>
 
-<section class="section" id="research"><h2>Research</h2><div class="cards">
-  <div class="card"><h4>Robotic imaging for arthritis</h4>
-    <p>Robot-assisted ultrasound and photoacoustic scanning of finger and wrist joints for rheumatoid arthritis and osteoarthritis, including arc scanning and whole-hand imaging.</p>
-    <div class="tags"><a class="tag" href="https://www.sciencedirect.com/science/article/pii/S2213597926000558" target="_blank" rel="noopener">Photoacoustics '26</a><a class="tag" href="https://opg.optica.org/boe/fulltext.cfm?uri=boe-16-11-4746" target="_blank" rel="noopener">BOE '25</a></div></div>
-  <div class="card"><h4>Localization and calibration</h4>
-    <p>Deep-learning joint localization in under two minutes, cutting localization error from underwater refraction by about 88%, and tracker-free ultrasound calibration with a spherical marker.</p>
-    <div class="tags"><a class="tag" href="https://ieeexplore.ieee.org/document/11797916" target="_blank" rel="noopener">T-MRB '26</a><a class="tag" href="https://arxiv.org/abs/2609.22483" target="_blank" rel="noopener">arXiv '26</a></div></div>
-  <div class="card"><h4>Digital scanner interfaces for OCT</h4>
-    <p>An open-source digital galvanometer interface for optical coherence tomography that matches analog resolution with twice the signal-to-noise ratio at lower cost.</p>
-    <div class="tags"><a class="tag" href="https://www.spiedigitallibrary.org/journals/journal-of-biomedical-optics/volume-30/issue-11/115005/Cost-reduction-and-quality-preservation-with-digital-scanner-interfaces-for/10.1117/1.JBO.30.11.115005.full" target="_blank" rel="noopener">JBO '25</a><a class="tag" href="https://github.com/igmr-lab/Digital_Galvo" target="_blank" rel="noopener">GitHub</a></div></div>
-  <div class="card"><h4>Superconducting MHD propulsion <span class="past">(past project)</span></h4>
-    <p>Designed, built, and operated a liquid-nitrogen-cooled magnetohydrodynamic miniature ship driven by a no-insulation high-temperature superconductor magnet, reaching a propulsion speed of 4 cm/s.</p>
-    <div class="tags"><a class="tag" href="https://ieeexplore.ieee.org/document/10531034" target="_blank" rel="noopener">T-TE '24</a></div></div>
+<section class="section" id="research"><h2>Research</h2><div>
+<div class="cards">
+  {card("arthritis.jpg", "Three-dimensional ultrasound and photoacoustic images of an arthritic finger joint over three scans, with the matching imaging biomarker plots", "Robotic imaging for arthritis",
+        "Robot-assisted ultrasound and photoacoustic scanning of finger and wrist joints for rheumatoid arthritis and osteoarthritis, including arc scanning and whole-hand imaging.",
+        [("Photoacoustics '26", "https://www.sciencedirect.com/science/article/pii/S2213597926000558"), ("BOE '25", "https://opg.optica.org/boe/fulltext.cfm?uri=boe-16-11-4746")])}
+  {card("localization.jpg", "Graphical abstract: deep-learning probe alignment on ultrasound images and the robot scanning finger joints along a planned trajectory", "Localization and calibration",
+        "Deep-learning joint localization in under two minutes, cutting localization error from underwater refraction by about 88%, and tracker-free ultrasound calibration with a spherical marker.",
+        [("T-MRB '26", "https://ieeexplore.ieee.org/document/11797916"), ("arXiv '26", "https://arxiv.org/abs/2609.22483")])}
+  {card("oct.jpg", "Optical coherence tomography images of a resolution target taken with analog and digital scanner interfaces", "Digital scanner interfaces for OCT",
+        "An open-source digital galvanometer interface for optical coherence tomography that matches analog resolution with twice the signal-to-noise ratio at lower cost.",
+        [("JBO '25", "https://www.spiedigitallibrary.org/journals/journal-of-biomedical-optics/volume-30/issue-11/115005/Cost-reduction-and-quality-preservation-with-digital-scanner-interfaces-for/10.1117/1.JBO.30.11.115005.full"), ("GitHub", "https://github.com/igmr-lab/Digital_Galvo")])}
+  {card("mhd.jpg", "Miniature ship moving across a water tank over twenty seconds", 'Superconducting MHD propulsion <span class="past">(past project)</span>',
+        "Designed, built, and operated a liquid-nitrogen-cooled magnetohydrodynamic miniature ship driven by a no-insulation high-temperature superconductor magnet, reaching a propulsion speed of 4 cm/s.",
+        [("T-TE '24", "https://ieeexplore.ieee.org/document/10531034")])}
+</div>
+<p class="note credit">Images adapted from the linked papers.</p>
 </div></section>
 
 <section class="section" id="publications"><h2>Publications</h2><div>
