@@ -192,13 +192,13 @@ html = f'''<!doctype html>
   <div class="filters" role="group" aria-label="Filter publications">
     <button type="button" data-filter="all" aria-pressed="true">All</button>
     <button type="button" data-filter="journals" aria-pressed="false">Journals ({len(journals)})</button>
-    <button type="button" data-filter="preprints" aria-pressed="false">Preprints and in progress ({len(preprints)})</button>
     <button type="button" data-filter="conferences" aria-pressed="false">Conferences ({len(conferences)})</button>
+    <button type="button" data-filter="preprints" aria-pressed="false">Preprints and in progress ({len(preprints)})</button>
   </div>
   <p class="note">* Equal contribution</p>
   <div data-group="journals"><h3>Journals</h3>{"".join(journals)}</div>
-  <div data-group="preprints"><h3>Preprints and manuscripts in progress</h3>{"".join(preprints)}</div>
   <div data-group="conferences"><h3>Conferences</h3>{"".join(conferences)}</div>
+  <div data-group="preprints"><h3>Preprints and manuscripts in progress</h3>{"".join(preprints)}</div>
 </div></section>
 
 <section class="section" id="experience"><h2>Experience</h2><div>
