@@ -144,3 +144,10 @@ a.tag:hover { background: var(--accent); color: var(--bg); }
   .row .where { text-align: left; white-space: normal; }
 }
 @media print { .site-header, .filters, .theme-toggle { display: none; } }
+@media print {
+  :root, :root[data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff; --surface: #ffffff; --ink: #15171a; --muted: #5a616b; --faint: #8a919b;
+    --border: #e3e4e0; --accent: #0b4f8f; --accent-soft: #e7eff8;
+  }
+}

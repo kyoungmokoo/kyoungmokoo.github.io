@@ -107,7 +107,7 @@ ICON = {
 }
 
 html = f'''<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -117,7 +117,8 @@ html = f'''<!doctype html>
 <link rel="canonical" href="{SITE_URL}/">
 <meta name="google-site-verification" content="vBn97Jwq2cESvcrh9tZhCJ--BqxD1yVDAD3eSJPYsOc">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#fbfbf9">
+<meta name="theme-color" content="#0d0f12">
+<script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
 <meta property="og:type" content="profile">
 <meta property="og:title" content="{e(TITLE)}">
 <meta property="og:description" content="{e(DESCRIPTION)}">
@@ -256,7 +257,7 @@ open("sitemap.xml", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
 </urlset>
 ''')
 open("404.html", "w", encoding="utf-8").write('''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Kyoungmo Koo</title><meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"></head>
 <body><main class="shell" style="padding:96px 0"><h1 style="font-weight:300;letter-spacing:-0.03em">Page not found</h1>
